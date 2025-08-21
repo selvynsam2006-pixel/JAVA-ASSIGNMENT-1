@@ -1,0 +1,46 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class Playlist {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<String> playlist = new ArrayList<>();
+        int choice;
+
+        do {
+            System.out.println("\n1. Add Song\n2. View Playlist\n3. Remove Song\n4. Exit");
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+            sc.nextLine(); // consume newline
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter song name: ");
+                    playlist.add(sc.nextLine());
+                    break;
+
+                case 2:
+                    System.out.println("Playlist: " + playlist);
+                    break;
+
+                case 3:
+                    System.out.print("Enter song index (starting from 0): ");
+                    int index = sc.nextInt();
+                    if (index >= 0 && index < playlist.size())
+                        playlist.remove(index);
+                    else
+                        System.out.println("Invalid index!");
+                    break;
+
+                case 4:
+                    System.out.println("Exiting...");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+        } while (choice != 4);
+
+        sc.close();
+    }
+}
